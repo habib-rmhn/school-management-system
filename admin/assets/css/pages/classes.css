@@ -1,0 +1,31 @@
+/* EMS admin - classes and groups page */
+.cg-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 20px; align-items: start; }
+
+.cg-row { display: flex; align-items: center; gap: 14px; padding: 12px 20px; border-top: 1px solid var(--border-light); }
+.cg-row:first-child { border-top: 0; }
+.cg-mark {
+  width: 40px; height: 40px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 10px; background: var(--primary-xlight); color: var(--primary);
+  font-weight: 800; font-size: 15px;
+}
+.cg-info { flex: 1; min-width: 0; }
+.cg-name { font-weight: 700; font-size: 14.5px; color: var(--text); overflow-wrap: anywhere; }
+.cg-sub  { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+.cg-acts { display: flex; gap: 6px; flex-shrink: 0; }
+.cg-acts .btn[disabled] { opacity: .4; cursor: not-allowed; }
+
+.cg-start { display: flex; align-items: center; gap: 12px; padding: 14px 20px; background: var(--bg-elevated); border-bottom: 1px solid var(--border); }
+.cg-start .form-label { margin: 0; white-space: nowrap; }
+.cg-start .form-control { flex: 1; min-width: 0; }
+.cg-empty { padding: 36px 20px; text-align: center; color: var(--text-muted); }
+
+.spin { animation: spin .6s linear infinite; display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 1000px) { .cg-grid { grid-template-columns: 1fr; } }
+@media (max-width: 480px) {
+  .cg-row { padding: 12px 14px; gap: 10px; }
+  .cg-acts .btn { width: 40px; height: 40px; padding: 0; justify-content: center; }
+  .cg-acts .btn span { display: none; }
+}

@@ -1,0 +1,109 @@
+/* EMS admin - seat plan page */
+.sp-session { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--text-sub); }
+.sp-session select { min-width: 190px; }
+.sp-help { font-size: 14px; color: var(--text-muted); line-height: 1.5; }
+.sp-step { padding-bottom: 96px; }
+.sp-step h2 { font-size: 17px; font-weight: 700; }
+.sp-step .btn, .sp-dialog .btn { min-height: 42px; }
+
+/* Steps */
+.sp-steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; padding: 0; }
+.sp-steps button { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--border); border-radius: var(--r); background: var(--bg-card); color: var(--text-muted); font: inherit; font-weight: 600; cursor: pointer; }
+.sp-steps b { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--bg); font-size: 13px; }
+.sp-steps button.on { border-color: var(--primary); color: var(--primary); background: var(--primary-xlight); }
+.sp-steps button.on b { background: var(--primary-fill, var(--primary)); color: #fff; }
+
+/* Step 1 */
+.sp-exam { margin-top: 14px; }
+.sp-exam .card-header { gap: 12px; }
+.sp-classes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; padding: 16px; }
+.sp-class, .sp-room { position: relative; border: 2px solid var(--border); border-radius: var(--r); background: var(--bg-card); text-align: left; font: inherit; color: inherit; }
+.sp-class { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px; cursor: pointer; }
+.sp-class-name, .sp-room-name { font-size: 16px; font-weight: 700; padding-right: 30px; }
+.sp-class-info { font-size: 13px; color: var(--text-muted); }
+.sp-class:hover, .sp-room:not(.full):hover { border-color: var(--primary); }
+.sp-class.on, .sp-room.on { border-color: var(--primary); background: var(--primary-xlight); }
+.sp-tick { position: absolute; top: 12px; right: 12px; width: 24px; height: 24px; display: grid; place-items: center; border: 2px solid var(--border); border-radius: 50%; font-size: 11px; color: transparent; background: var(--surface, #fff); }
+.on .sp-tick { background: var(--primary-fill, var(--primary)); border-color: var(--primary-fill, var(--primary)); color: #fff; }
+.sp-old { margin-top: 20px; }
+.sp-old > summary, .sp-options > summary, .sp-excluded > summary { padding: 14px 16px; cursor: pointer; font-weight: 600; color: var(--text-sub); }
+
+/* Step 2 */
+.sp-need { padding: 16px; margin-bottom: 18px; }
+.sp-need-row { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; font-size: 14px; }
+.sp-meter { height: 12px; border-radius: 6px; background: var(--border); overflow: hidden; }
+.sp-meter div { height: 100%; background: var(--amber-fill, var(--amber)); transition: width .2s; }
+.sp-meter div.ok { background: var(--green-fill, var(--green)); }
+.sp-need .alert { margin: 12px 0 0; }
+.sp-row-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.sp-rooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.sp-room-main { width: 100%; height: 100%; min-height: 104px; display: flex; flex-direction: column; gap: 4px; padding: 14px; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.sp-room-free { font-size: 14px; font-weight: 600; color: var(--green); }
+.sp-room-note { font-size: 12.5px; color: var(--text-muted); padding-right: 34px; }
+.sp-room-edit { position: absolute; right: 6px; bottom: 6px; width: 36px; height: 36px; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); cursor: pointer; }
+.sp-room-edit:hover { background: var(--bg); color: var(--primary); }
+.sp-room.full { background: var(--bg); }
+.sp-room.full .sp-room-main { cursor: not-allowed; color: var(--text-muted); }
+.sp-room.full .sp-room-free { color: var(--red); }
+.sp-room-add { min-height: 104px; border-style: dashed; text-align: center; font-weight: 600; color: var(--primary); cursor: pointer; }
+.sp-options { margin-top: 18px; }
+.sp-options-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; padding: 4px 16px 16px; }
+.sp-options fieldset { border: 0; padding: 0; min-width: 0; }
+.sp-options legend { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+.sp-options label { display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: 14px; cursor: pointer; }
+.sp-options input { width: 18px; height: 18px; flex: none; }
+
+/* Step 3 */
+.sp-day { width: auto; min-width: 180px; }
+.sp-print, .sp-danger { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 18px; }
+.sp-danger { justify-content: space-between; margin-top: 22px; }
+.sp-alert { align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+.sp-alert > div { flex: 1; min-width: 200px; }
+.sp-excluded { margin-bottom: 14px; }
+.sp-plan { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+.sp-plan-room { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.sp-plan-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sp-plan-head h3 { font-size: 18px; font-weight: 800; }
+.sp-plan-room ul { list-style: none; padding: 0; display: grid; gap: 8px; }
+.sp-plan-room li { padding: 10px 12px; border-radius: var(--r-sm); background: var(--bg); font-size: 14px; }
+.sp-plan-room li span { display: block; color: var(--text-sub); margin-top: 2px; }
+.sp-plan-btns { display: flex; gap: 8px; margin-top: auto; }
+.sp-plan-btns .btn { flex: 1; padding: 0 8px; }
+
+/* Bottom bar */
+.sp-bar { position: fixed; right: 0; bottom: 0; left: var(--sb-width, 258px); z-index: 800; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 24px; background: var(--surface, #fff); border-top: 1px solid var(--border); box-shadow: 0 -4px 16px rgba(15, 23, 42, .08); }
+.sp-bar[hidden] { display: none; }
+.sp-bar-btns { display: flex; gap: 10px; }
+.sidebar-collapsed .sp-bar { left: var(--sb-collapsed, 64px); }
+
+/* Windows */
+.sp-dialog { width: min(620px, calc(100vw - 24px)); max-height: 88vh; margin: auto; padding: 18px; border: 0; border-radius: var(--r-md, 14px); box-shadow: 0 24px 60px rgba(15, 23, 42, .3); }
+.sp-dialog.sp-small { width: min(400px, calc(100vw - 24px)); }
+.sp-dialog::backdrop { background: rgba(12, 15, 26, .5); }
+.sp-dialog header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+.sp-dialog h3 { font-size: 18px; font-weight: 800; }
+.sp-dialog header p { font-size: 13px; color: var(--text-muted); }
+.sp-dialog footer { display: flex; justify-content: flex-end; gap: 10px; }
+.sp-dialog footer [hidden] { display: none; }
+.sp-students { margin-top: 10px; overflow-y: auto; max-height: 60vh; }
+.sp-student { display: flex; align-items: center; gap: 10px; padding: 10px 4px; border-top: 1px solid var(--border-light); }
+.sp-excluded .sp-student { padding: 10px 16px; }
+.sp-student > div { flex: 1; min-width: 0; }
+.sp-student strong { display: block; font-size: 14px; }
+.sp-student span { font-size: 12.5px; color: var(--text-muted); }
+.sp-seat { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 8px; background: var(--primary-xlight); color: var(--primary); font-size: 13px; }
+
+.sp-class:focus-visible, .sp-room-main:focus-visible, .sp-steps button:focus-visible, .sp-room-add:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+@media (max-width: 1024px) { .sp-bar { left: 0; } }
+@media (max-width: 640px) {
+  .sp-classes, .sp-rooms { grid-template-columns: 1fr 1fr; gap: 10px; padding-inline: 0; }
+  .sp-classes { padding: 12px; }
+  .sp-steps button { flex-direction: column; gap: 4px; padding: 8px 4px; font-size: 13px; }
+  .sp-bar { flex-direction: column; align-items: stretch; padding: 10px 14px; gap: 8px; text-align: center; }
+  .sp-bar-btns .btn { flex: 1; }
+  .sp-print .btn { flex: 1 1 100%; }
+  .sp-student { flex-wrap: wrap; }
+  .sp-student > div { flex-basis: calc(100% - 50px); }
+  .sp-student .btn { flex: 1; }
+}

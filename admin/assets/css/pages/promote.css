@@ -1,0 +1,329 @@
+/* EMS admin - promote page */
+/* ═══════════════════════════════════════════════════════════════
+   PROMOTE / CLASS UPGRADE PAGE
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Wizard steps indicator ─────────────────────────────────────── */
+.wizard-steps {
+  display: flex; align-items: center; gap: 0;
+  margin-bottom: 28px; overflow-x: auto;
+}
+.wz-step {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 20px 12px 16px; flex-shrink: 0;
+  transition: all .2s;
+}
+.wz-step:not(:last-child)::after {
+  content: ''; display: block;
+  width: 32px; height: 2px;
+  background: var(--border); flex-shrink: 0;
+  margin-left: 10px;
+}
+.wz-num {
+  width: 30px; height: 30px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 800; flex-shrink: 0;
+  border: 2px solid var(--border);
+  background: var(--bg-card); color: var(--text-muted);
+  transition: all .2s;
+}
+.wz-label { font-size: 13px; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
+
+.wz-step.active .wz-num   { background: var(--primary-fill, var(--primary)); border-color: var(--primary-fill, var(--primary)); color: #fff; }
+.wz-step.active .wz-label { color: var(--primary); }
+.wz-step.done   .wz-num   { background: var(--green-fill, var(--green)); border-color: var(--green-fill, var(--green)); color: #fff; }
+.wz-step.done   .wz-label { color: var(--green); }
+.wz-step.done::after,
+.wz-step.active::after    { background: var(--primary-fill, var(--primary)); }
+
+/* ── Step 1: Selector panel ─────────────────────────────────────── */
+.prm-selector {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--r-md); padding: 22px 24px; margin-bottom: 24px;
+}
+.prm-selector-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 14px; align-items: flex-end;
+}
+.prm-sel-group { display: flex; flex-direction: column; gap: 5px; }
+.prm-sel-group label {
+  font-size: 11.5px; font-weight: 600; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: .05em;
+}
+.prm-ctrl {
+  height: 40px; border: 1.5px solid var(--border); border-radius: var(--r-sm);
+  font-family: inherit; font-size: 13.5px; color: var(--text);
+  background: var(--bg-card); padding: 0 12px; outline: none; width: 100%;
+  transition: border-color .15s, box-shadow .15s; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px;
+}
+.prm-ctrl:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,.1); }
+
+/* Arrow between selectors */
+.prm-arrow {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: var(--primary); padding-bottom: 2px;
+  flex-shrink: 0;
+}
+
+/* ── Info banner ─────────────────────────────────────────────────── */
+.prm-info-banner {
+  background: var(--primary-xlight); border: 1px solid var(--primary-light);
+  border-radius: var(--r-md); padding: 14px 18px; margin-bottom: 20px;
+  display: flex; align-items: flex-start; gap: 12px;
+}
+.prm-info-banner i { color: var(--primary); font-size: 16px; margin-top: 1px; flex-shrink: 0; }
+.prm-info-banner p { font-size: 13.5px; color: var(--text-sub); line-height: 1.6; }
+
+/* ── Summary stat strip ──────────────────────────────────────────── */
+.prm-stats {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 12px; margin-bottom: 20px;
+}
+.prm-stat {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--r-md); padding: 14px 16px; text-align: center;
+}
+.prm-stat-val { font-size: 26px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+.prm-stat-lbl { font-size: 11.5px; font-weight: 500; color: var(--text-muted); margin-top: 4px; }
+
+/* ── Bulk action bar ─────────────────────────────────────────────── */
+.bulk-bar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 16px; background: var(--bg-elevated);
+  border: 1px solid var(--border); border-radius: var(--r-sm);
+  margin-bottom: 16px; flex-wrap: wrap;
+}
+.bulk-bar-label { font-size: 13px; font-weight: 600; color: var(--text-muted); flex-shrink: 0; }
+.bulk-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px; border-radius: 20px; border: 1.5px solid;
+  font-size: 12.5px; font-weight: 600; cursor: pointer;
+  font-family: inherit; transition: all .13s; white-space: nowrap;
+}
+.bulk-btn-promote { border-color: var(--green-border);  color: var(--green);  background: var(--green-bg); }
+.bulk-btn-promote:hover { background: var(--green-fill, var(--green));  color: #fff; }
+.bulk-btn-failed  { border-color: var(--red-border);    color: var(--red);    background: var(--red-bg); }
+.bulk-btn-failed:hover  { background: var(--red-fill, var(--red));   color: #fff; }
+.bulk-btn-left    { border-color: var(--border);        color: var(--text-muted); background: var(--bg); }
+.bulk-btn-left:hover    { border-color: var(--text-muted); color: var(--text); }
+
+/* Search */
+.prm-search-wrap { position: relative; margin-left: auto; }
+.prm-search-wrap input {
+  width: 200px; height: 34px; padding: 0 12px 0 32px;
+  border: 1.5px solid var(--border); border-radius: var(--r-sm);
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--bg-card); outline: none; transition: border-color .15s;
+}
+.prm-search-wrap input:focus { border-color: var(--primary); }
+.prm-search-wrap i { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 12px; color: var(--text-muted); }
+
+/* ── Student card grid ───────────────────────────────────────────── */
+.prm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.prm-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  transition: border-color .15s, box-shadow .15s;
+  position: relative;
+}
+.prm-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+}
+.prm-card.dec-passed   { border-color: var(--green-border); }
+.prm-card.dec-passed::before   { background: var(--green-fill, var(--green)); }
+.prm-card.dec-promoted { border-color: var(--sky-border); }
+.prm-card.dec-promoted::before { background: var(--sky-fill, var(--sky)); }
+.prm-card.dec-failed   { border-color: var(--red-border); }
+.prm-card.dec-failed::before   { background: var(--red-fill, var(--red)); }
+.prm-card.dec-left     { border-color: var(--border); }
+.prm-card.dec-left::before     { background: var(--text-light); }
+.prm-card.dec-already_done { border-color: var(--border); opacity: .6; }
+.prm-card.dec-already_done::before { background: var(--text-light); }
+
+.prm-card-top {
+  display: flex; align-items: center; gap: 11px;
+  padding: 14px 14px 10px;
+}
+.prm-photo {
+  width: 52px; height: 52px; border-radius: 50%;
+  object-fit: cover; border: 2px solid var(--border); flex-shrink: 0; background: var(--bg);
+}
+.prm-stu-name { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.3; }
+.prm-stu-id   { font-size: 11px; font-family: monospace; color: var(--text-muted); margin-top: 1px; }
+.prm-stu-meta { font-size: 11.5px; color: var(--text-light); margin-top: 2px; }
+
+/* Exam/attendance info strip */
+.prm-info-strip {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  padding: 0 14px 10px;
+}
+.prm-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; font-weight: 600; padding: 3px 8px;
+  border-radius: 4px;
+}
+.chip-pass   { background: var(--green-bg);       color: var(--green); }
+.chip-fail   { background: var(--red-bg);         color: var(--red); }
+.chip-noexam { background: var(--bg);             color: var(--text-muted); border: 1px solid var(--border); }
+.chip-att    { background: var(--primary-xlight); color: var(--primary); }
+
+/* Decision button group */
+.prm-dec-bar {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  border-top: 1px solid var(--border-light);
+}
+.prm-dec-btn {
+  height: 36px; border: none; font-family: inherit;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  background: var(--bg-elevated); color: var(--text-muted);
+  transition: background .13s, color .13s;
+}
+.prm-dec-btn:not(:last-child) { border-right: 1px solid var(--border-light); }
+.prm-dec-btn.active-promote { background: var(--green-fill, var(--green));  color: #fff; }
+.prm-dec-btn.active-failed  { background: var(--red-fill, var(--red));    color: #fff; }
+.prm-dec-btn.active-left    { background: var(--gray-fill, var(--text-muted)); color: #fff; }
+.prm-dec-btn:hover:not([disabled]) { opacity: .85; }
+
+/* Group selector (for class 8→9) */
+.prm-group-row {
+  padding: 0 14px 12px;
+  display: none;
+}
+.prm-group-row.visible { display: block; }
+.prm-group-row label { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .05em; display: block; margin-bottom: 5px; }
+.prm-group-sel {
+  width: 100%; height: 34px; border: 1.5px solid var(--border); border-radius: var(--r-sm);
+  font-family: inherit; font-size: 13px; color: var(--text); background: var(--bg-card);
+  padding: 0 10px; outline: none; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center; padding-right: 28px;
+}
+.prm-group-sel:focus { border-color: var(--primary); }
+.prm-group-sel.missing { border-color: var(--red); }
+
+/* Subject choice row (Main/4th/Eliminate) — class 9-10 only, shown once a group is picked */
+.prm-subject-row {
+  padding: 0 14px 12px;
+  display: none;
+}
+.prm-subject-row.visible { display: block; }
+.prm-subject-row label { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .05em; display: block; margin-bottom: 5px; }
+.prm-subject-field { margin-bottom: 10px; }
+.prm-subject-field:last-child { margin-bottom: 0; }
+.prm-subject-sel {
+  width: 100%; height: 34px; border: 1.5px solid var(--border); border-radius: var(--r-sm);
+  font-family: inherit; font-size: 13px; color: var(--text); background: var(--bg-card);
+  padding: 0 10px; outline: none; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center; padding-right: 28px;
+}
+.prm-subject-sel:focus { border-color: var(--primary); }
+.prm-subject-sel.missing { border-color: var(--red); }
+
+/* ── Already done card overlay ───────────────────────────────────── */
+.already-badge {
+  position: absolute; top: 10px; right: 10px;
+  font-size: 10px; font-weight: 700; padding: 2px 8px;
+  border-radius: 20px; background: var(--border); color: var(--text-muted);
+}
+
+/* ── Sticky confirm bar (same look as the save bar on the attendance page) ── */
+.prm-confirm-bar {
+  position: sticky; bottom: 0; z-index: 100;
+  background: var(--bg-card); border-top: 1px solid var(--border);
+  padding: 14px 14px; margin-top: 4px; border-radius: var(--r-md);
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  box-shadow: 0 -4px 20px rgba(16,24,40,.08);
+}
+.prm-confirm-summary {
+  display: flex; gap: 16px; flex-wrap: wrap; flex: 1;
+  font-size: 13px;
+}
+.pcs-item { display: flex; align-items: center; gap: 5px; font-weight: 600; }
+
+/* ── Step 3: Result screen ───────────────────────────────────────── */
+.prm-result {
+  text-align: center; padding: 40px 24px;
+}
+.prm-result-icon {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: var(--green-bg); border: 3px solid var(--green-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px; color: var(--green); margin: 0 auto 20px;
+}
+.prm-result h2 { font-size: 22px; font-weight: 800; color: var(--text); margin-bottom: 8px; }
+.prm-result p  { font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 24px; }
+.prm-result-stats {
+  display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.prs-item { text-align: center; }
+.prs-val  { font-size: 28px; font-weight: 800; letter-spacing: -.03em; }
+.prs-lbl  { font-size: 12px; font-weight: 500; color: var(--text-muted); margin-top: 3px; }
+
+/* ── Placeholder ─────────────────────────────────────────────────── */
+.prm-placeholder { text-align: center; padding: 56px 24px; color: var(--text-muted); }
+.prm-placeholder i { font-size: 52px; color: var(--text-light); display: block; margin-bottom: 16px; }
+.prm-placeholder h3 { font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.prm-placeholder p  { font-size: 13.5px; line-height: 1.6; max-width: 380px; margin: 0 auto; }
+
+/* Spinner */
+.spin { animation: spin .7s linear infinite; display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Unsaved dot */
+.u-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber-fill, var(--amber)); display: inline-block; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:.3} }
+
+/* ── Responsive ─────────────────────────────────────────────────── */
+@media (max-width: 1100px) { .prm-stats { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 900px)  {
+  .prm-selector-grid { grid-template-columns: 1fr 1fr; }
+  .prm-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+}
+@media (max-width: 680px)  {
+  .prm-selector-grid { grid-template-columns: 1fr; }
+  .prm-arrow { transform: rotate(90deg); display: none; }
+  .prm-grid  { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .prm-stats { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .wizard-steps { gap: 0; }
+  .wz-step { padding: 10px 10px; }
+  .wz-label { display: none; }
+  .prm-confirm-summary { flex: 1 1 100%; gap: 6px 14px; }
+  .prm-confirm-bar .btn { flex: 1 1 auto; padding: 0 12px; }
+}
+@media (max-width: 480px) {
+  .prm-grid { grid-template-columns: 1fr; }
+  .prm-stats { grid-template-columns: 1fr 1fr; }
+  .prm-search-wrap input { width: 140px; }
+}
+
+/* Classes and how far they are */
+.prm-classes { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.prm-class { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1.5px solid var(--border); border-radius: var(--r); background: var(--bg-card); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.prm-class strong { font-size: 15px; }
+.prm-class span { font-size: 12.5px; color: var(--amber); font-weight: 600; }
+.prm-class.done span { color: var(--green); }
+.prm-class:hover, .prm-class:focus-visible { border-color: var(--primary); outline: none; }
+.prm-show { height: 36px; padding: 0 10px; border: 1.5px solid var(--border); border-radius: var(--r-sm); background: var(--bg-card); color: var(--text); font: inherit; font-size: 13px; }
+@media (max-width: 680px) {
+  .prm-classes { grid-template-columns: 1fr 1fr; }
+  .bulk-bar-label, .prm-show, .prm-search-wrap { flex: 1 1 100%; margin-left: 0; }
+  .prm-search-wrap input { width: 100%; }
+}
+
+/* Students who stayed before */
+#stayNote { margin-bottom: 16px; }
+.prm-dec-bar.two { grid-template-columns: 1fr 1fr; }
+.prm-locked { padding: 10px 14px; border-top: 1px solid var(--border-light); font-size: 12.5px; line-height: 1.5; color: var(--text-muted); }

@@ -1,0 +1,284 @@
+/* EMS admin - attendance page */
+/* ═══════════════════════════════════════════════════════════════
+   ATTENDANCE PAGE
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Page tabs ──────────────────────────────────────────────────── */
+.att-tabs {
+  display: flex; gap: 0;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 24px;
+  overflow: visible;
+}
+.att-tab {
+  padding: 10px 22px; font-size: 13.5px; font-weight: 600;
+  color: var(--text-muted); cursor: pointer;
+  border-bottom: 2px solid transparent; margin-bottom: -2px;
+  transition: color .15s, border-color .15s; white-space: nowrap;
+  display: flex; align-items: center; gap: 8px;
+  background: none; border-top: none; border-left: none; border-right: none;
+  font-family: inherit; user-select: none;
+}
+.att-tab:hover  { color: var(--text); }
+.att-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+/* ── Selector panel ─────────────────────────────────────────────── */
+.att-selector {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--r-md); padding: 20px 22px;
+  margin-bottom: 20px;
+  display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap;
+}
+.att-sel-group { display: flex; flex-direction: column; gap: 5px; flex: 1 1 0; min-width: 140px; }
+.att-sel-group label { font-size: 11.5px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .05em; }
+.att-ctrl {
+  height: 40px; border: 1.5px solid var(--border); border-radius: var(--r-sm);
+  font-family: inherit; font-size: 13.5px; color: var(--text);
+  background: var(--bg-card); padding: 0 12px; outline: none; width: 100%;
+  transition: border-color .15s, box-shadow .15s;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px;
+}
+.att-ctrl:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,.1); }
+.att-ctrl.date-ctrl {
+  background-image: none; padding-right: 12px;
+}
+.att-ctrl:disabled { background: var(--bg-elevated); color: var(--text-muted); cursor: not-allowed; }
+
+/* ── Already marked banner ──────────────────────────────────────── */
+.marked-banner {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 18px; border-radius: var(--r-sm); margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.marked-banner.marked   { background: var(--sky-bg);   border: 1px solid var(--sky-border); }
+.marked-banner.unmarked { background: var(--amber-bg);  border: 1px solid var(--amber-border); }
+.mb-icon { font-size: 20px; flex-shrink: 0; }
+.marked-banner.marked .mb-icon   { color: var(--sky); }
+.marked-banner.unmarked .mb-icon { color: var(--amber); }
+.mb-text { flex: 1; font-size: 13.5px; }
+.mb-stats { display: flex; gap: 12px; flex-wrap: wrap; }
+.mb-stat { display: flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; }
+
+/* ── Quick actions bar ──────────────────────────────────────────── */
+.att-quickbar {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px; flex-wrap: wrap;
+}
+.att-quickbar-left  { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; flex: 1; }
+.att-quickbar-right { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.att-search-wrap { position: relative; }
+.att-search-wrap input {
+  width: 200px; height: 36px; padding: 0 12px 0 34px;
+  border: 1.5px solid var(--border); border-radius: var(--r-sm);
+  font-family: inherit; font-size: 13px; color: var(--text); background: var(--bg-card);
+  outline: none; transition: border-color .15s;
+}
+.att-search-wrap input:focus { border-color: var(--primary); }
+.att-search-wrap i { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); font-size: 12px; color: var(--text-muted); }
+
+/* ── Attendance student table (same structure as students.php) ───── */
+.att-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 20px; }
+.att-table {
+  width: 100%; border-collapse: collapse; min-width: 640px;
+}
+.att-table th {
+  padding: 10px 14px; text-align: left;
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .07em; color: var(--text-muted);
+  background: var(--bg-elevated); border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.att-table td {
+  padding: 11px 14px; border-bottom: 1px solid var(--border-light);
+  vertical-align: middle; font-size: 13.5px;
+}
+.att-table tbody tr { transition: background .12s; }
+.att-table tbody tr:hover { background: var(--row-hover, #f8faff); }
+.att-table tbody tr:last-child td { border-bottom: none; }
+
+/* Status accent — left border on the row, same idea as the old ::before */
+.att-card.status-none    { border-left: 4px solid var(--border); }
+.att-card.status-present { border-left: 4px solid var(--green); }
+.att-card.status-absent  { border-left: 4px solid var(--red); }
+.att-card.status-late    { border-left: 4px solid var(--amber); }
+
+/* Photo */
+.att-photo {
+  width: 54px; height: 54px; border-radius: 50%;
+  object-fit: cover; object-position: center top; display: block;
+  border: 2px solid var(--border); background: var(--bg-elevated);
+}
+.att-card.status-present .att-photo { border-color: var(--green-border); }
+.att-card.status-absent  .att-photo { border-color: var(--red-border); }
+.att-card.status-late    .att-photo { border-color: var(--amber-border); }
+
+/* Name + roll sub-text (mirrors tbl-name / tbl-sid in students.php) */
+.att-student-name { font-weight: 700; color: var(--text); font-size: 14px; display: block; }
+.att-roll-num     { font-size: 14px; color: var(--text-muted); margin-top: 2px; display: block; }
+.att-student-id   { font-size: 16px; color: var(--text-muted); font-family: monospace; letter-spacing: .04em; }
+
+/* P / A / L action buttons — sit in their own <td> */
+.att-btn-group {
+  display: flex; gap: 4px; align-items: center;
+}
+.att-btn {
+  width: 52px; height: 48px; border-radius: var(--r-sm);
+  border: 1.5px solid var(--border); background: var(--bg-card);
+  font-family: inherit; cursor: pointer;
+  transition: all .13s;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 1px; line-height: 1;
+  color: var(--text-muted);
+}
+.att-btn .btn-letter { font-size: 13px; font-weight: 800; line-height: 1; }
+.att-btn .btn-word   { font-size: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; opacity: .7; }
+
+/* Active (selected) states */
+.att-btn.btn-p.sel { background: var(--green-fill, var(--green));  border-color: var(--green-fill, var(--green));  color: #fff; }
+.att-btn.btn-a.sel { background: var(--red-fill, var(--red));    border-color: var(--red-fill, var(--red));    color: #fff; }
+.att-btn.btn-l.sel { background: var(--amber-fill, var(--amber));  border-color: var(--amber-fill, var(--amber));  color: #fff; }
+.att-btn.btn-p.sel .btn-word,
+.att-btn.btn-a.sel .btn-word,
+.att-btn.btn-l.sel .btn-word { opacity: 1; }
+
+/* Hover — unselected */
+.att-btn.btn-p:not(.sel):hover { border-color: var(--green);  color: var(--green);  background: var(--green-bg); }
+.att-btn.btn-a:not(.sel):hover { border-color: var(--red);    color: var(--red);    background: var(--red-bg); }
+.att-btn.btn-l:not(.sel):hover { border-color: var(--amber);  color: var(--amber-text, #b45309);        background: var(--amber-bg); }
+/* Hover — selected (darken) */
+.att-btn.btn-p.sel:hover { background: var(--green-dark-fill, var(--green-dark)); border-color: var(--green-dark-fill, var(--green-dark)); }
+.att-btn.btn-a.sel:hover { background: #b91c1c;           border-color: #b91c1c; }
+.att-btn.btn-l.sel:hover { background: #b45309;           border-color: #b45309; }
+
+/* ── Table view (report) ────────────────────────────────────────── */
+.rpt-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.rpt-table {
+  width: 100%; border-collapse: collapse; min-width: 620px;
+}
+.rpt-table th {
+  padding: 10px 14px; text-align: left; font-size: 11px;
+  font-weight: 700; text-transform: uppercase; letter-spacing: .07em;
+  color: var(--text-muted); background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+.rpt-table td {
+  padding: 11px 14px; border-bottom: 1px solid var(--border-light);
+  vertical-align: middle; font-size: 13.5px;
+}
+.rpt-table tbody tr:hover { background: var(--row-hover, #f8faff); }
+.rpt-table tbody tr:last-child td { border-bottom: none; }
+
+.rpt-photo { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; object-position: center top; border: 2px solid var(--border); display: block; background: var(--bg); }
+.rpt-name  { font-weight: 700; color: var(--text); }
+.rpt-id    { font-size: 14px; font-family: monospace; color: var(--text-muted); }
+
+/* Attendance percentage bar */
+.pct-bar-wrap { display: flex; align-items: center; gap: 8px; min-width: 120px; }
+.pct-bar-track { flex: 1; height: 7px; background: var(--border); border-radius: 4px; overflow: hidden; }
+.pct-bar-fill  { height: 100%; border-radius: 4px; transition: width .4s ease; }
+.pct-val { font-size: 13px; font-weight: 700; width: 42px; text-align: right; flex-shrink: 0; }
+
+/* Report stat cards */
+.rpt-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+  margin-bottom: 20px;
+}
+.rpt-stat {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--r-md); padding: 16px 18px;
+  display: flex; align-items: center; gap: 12px;
+}
+.rpt-stat-icon { width: 40px; height: 40px; border-radius: var(--r-sm); display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+.rpt-stat-val  { font-size: 24px; font-weight: 800; letter-spacing: -.03em; color: var(--text); line-height: 1; }
+.rpt-stat-lbl  { font-size: 12px; font-weight: 500; color: var(--text-muted); margin-top: 3px; }
+
+/* ── Calendar dots ──────────────────────────────────────────────── */
+.cal-wrap {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--r-md); padding: 10px 16px; margin-bottom: 16px;
+}
+.cal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 6px;
+}
+.cal-title { font-size: 16px; font-weight: 700; color: var(--text); }
+.cal-nav   { display: flex; gap: 5px; }
+.cal-nav-btn {
+  width: 24px; height: 24px; border-radius: var(--r-sm);
+  border: 1.5px solid var(--border); background: var(--bg-card);
+  color: var(--text-muted); cursor: pointer; font-size: 10px;
+  display: flex; align-items: center; justify-content: center; transition: all .13s;
+}
+.cal-nav-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.cal-day-name { text-align: center; font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; padding: 2px 0; line-height: 1.4; }
+.cal-day {
+  height: 44px; border-radius: 4px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; cursor: pointer;
+  font-size: 14px; font-weight: 600; color: var(--text-muted);
+  transition: all .13s; position: relative; gap: 1px; line-height: 1;
+}
+.cal-day.empty { cursor: default; }
+.cal-day.today { background: var(--primary-xlight); color: var(--primary); }
+.cal-day.marked-day {
+  background: var(--green-bg); color: var(--green-dark); font-weight: 700;
+}
+.cal-day.marked-day:hover { background: var(--green-fill, var(--green)); color: #fff; }
+.cal-day.selected { background: var(--primary-fill, var(--primary)); color: #fff !important; }
+.cal-day.friday   { color: var(--red-text, var(--red-border)); }
+.cal-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--green-fill, var(--green)); flex-shrink: 0; }
+.cal-day.selected .cal-dot { background: rgba(255,255,255,.7); }
+.cal-day.future { opacity: .4; cursor: not-allowed; }
+.cal-day:not(.empty):not(.marked-day):not(.today):not(.selected):not(.future):hover { background: var(--bg); }
+
+/* ── Sticky save bar ────────────────────────────────────────────── */
+.att-save-bar {
+  position: sticky; bottom: 0;
+  background: var(--bg-card); border-top: 1px solid var(--border);
+  padding: 14px 14px; margin-top: 4px; border-radius: var(--r-md);
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  z-index: 100; box-shadow: 0 -4px 20px rgba(16,24,40,.08);
+}
+.att-save-note { font-size: 12.5px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
+
+/* ── Empty / loading ────────────────────────────────────────────── */
+.att-placeholder { text-align: center; padding: 56px 24px; color: var(--text-muted); }
+.att-placeholder i { font-size: 52px; color: var(--text-light); display: block; margin: 0 auto 12px; }
+.att-placeholder h3 { font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.att-placeholder p  { font-size: 13.5px; line-height: 1.6; max-width: 380px; margin: 0 auto; }
+
+/* ── Spinner */
+.spin { animation: spin .7s linear infinite; display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* NOTE: a page-scoped `html { scrollbar-gutter: stable; }` rule used to
+   live here. It targeted the document root, so it didn't just stabilize
+   this page's own tables — it also nudged the fixed sidebar/topbar
+   (which are shared across every admin page) a scrollbar's-width to the
+   left, but only while viewing THIS page. Removed so this page matches
+   every other admin page's topbar position exactly. */
+
+/* ── Responsive ─────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .rpt-stats { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .att-btn .btn-word { display: none; }
+  .att-btn { width: 40px; height: 36px; }
+}
+@media (max-width: 680px) {
+  .att-selector { flex-direction: column; align-items: stretch; }
+  .att-sel-group { min-width: 0; width: 100%; flex: 1 1 100%; }
+  .rpt-stats { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .att-quickbar { flex-direction: column; align-items: flex-start; }
+  .att-quickbar-left, .att-quickbar-right { width: 100%; justify-content: flex-start; }
+  .att-search-wrap input { width: 100%; }
+  .att-photo { width: 54px; height: 54px; }
+}
+@media (max-width: 420px) {
+  .rpt-stats { grid-template-columns: 1fr 1fr; }
+  .att-student-name { font-size: 13px; }
+}
