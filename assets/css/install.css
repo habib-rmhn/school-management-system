@@ -1,0 +1,51 @@
+/* EMS - setup page of a new school */
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { padding: 28px 16px 60px; background: var(--bg, #f2f6fd); color: var(--text, #0f1729); font: 15px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; }
+.ins { max-width: 720px; margin: 0 auto; }
+
+.ins-head { text-align: center; margin-bottom: 22px; }
+.ins-head img { width: 84px; height: 84px; border-radius: 18px; }
+.ins-head h1 { font-size: 26px; margin: 8px 0 4px; }
+.ins-head p, .ins-card > p { color: var(--text-muted, #64708a); }
+
+.ins-card { padding: 22px 24px; margin-bottom: 16px; background: var(--bg-card, #fff); border: 1px solid var(--border, #e1e7f2); border-radius: 16px; }
+.ins-card h2 { display: flex; align-items: center; gap: 10px; font-size: 18px; margin-bottom: 12px; }
+.ins-card h2 span { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #2563eb; color: #fff; font-size: 14px; }
+.ins-card > p { margin-bottom: 14px; }
+
+.ins-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.ins-grid label { font-weight: 600; font-size: 14px; }
+.ins-grid .wide { grid-column: 1 / -1; }
+.ins-grid input, .ins-grid select {
+  display: block; width: 100%; height: 46px; margin-top: 5px; padding: 0 12px;
+  border: 1.5px solid var(--border, #cfd8e8); border-radius: 10px;
+  background: var(--surface, #fff); color: inherit; font: inherit; font-weight: 400;
+}
+.ins-grid input:focus, .ins-grid select:focus { outline: 3px solid rgba(37, 99, 235, .3); border-color: #2563eb; }
+.ins-grid .bad { border-color: var(--red, #dc2626); }
+.ins small { display: block; margin-top: 3px; font-weight: 400; font-size: 12.5px; color: var(--text-muted, #64708a); }
+.ins-check { display: block; margin: 16px 0 10px; font-weight: 600; font-size: 14px; }
+.ins-check input { width: 18px; height: 18px; margin-right: 6px; vertical-align: -3px; }
+.ins-check small { margin-left: 28px; }
+.ins-grid + p { margin: 14px 0 0; }
+
+.ins-checks { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; font-size: 14px; }
+.ins-checks li { padding-left: 24px; position: relative; overflow-wrap: anywhere; }
+.ins-checks li::before { content: "…"; position: absolute; left: 0; font-weight: 800; }
+.ins-checks .yes::before { content: "✓"; color: var(--green, #059669); }
+.ins-checks .no::before { content: "✕"; color: var(--red, #dc2626); }
+.ins-checks .no { font-weight: 600; }
+
+.ins-msg { padding: 14px 16px; margin-bottom: 14px; border-radius: 12px; background: var(--red-bg, #fef2f2); border: 1px solid var(--red-border, #fecaca); color: var(--red-text, #991b1b); font-weight: 600; }
+.ins-btn { display: block; width: 100%; padding: 15px; border: 0; border-radius: 12px; background: #2563eb; color: #fff; font: inherit; font-size: 16px; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; }
+.ins-btn:hover { background: #1d4ed8; }
+.ins-btn:disabled { background: var(--gray-fill, #6b7280); cursor: not-allowed; }
+.ins-btn:focus-visible { outline: 3px solid #93c5fd; }
+.ins-end { text-align: center; }
+.ins-end h2 { justify-content: center; }
+
+@media (max-width: 560px) {
+  .ins-grid, .ins-checks { grid-template-columns: 1fr; }
+  .ins-card { padding: 18px 16px; }
+}

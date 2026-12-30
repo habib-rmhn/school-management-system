@@ -1,0 +1,70 @@
+/* EMS - dark theme (black), shared by all portals and the login page.
+   Each portal's own accent colour in dark is at the end of its main css file.
+
+   In the other css files a fixed light colour is written as var(--name, #light):
+   the name exists only here, so the light theme keeps the colour after the comma.
+   "-fill" colours are for solid buttons and bars with white text on them.
+   Printing always uses the light colours. */
+
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+
+    /* Page */
+    --bg: #000000;
+    --bg-card: #121212;
+    --bg-elevated: #1a1a1a;
+    --surface: #1a1a1a;        /* fields, popups, bars */
+    --row-hover: #1c1c1c;
+    --row-red: #221111;
+    --scroll-track: #121212;
+    --tip: #2b2b2b;
+    --topbar-bg: #0a0a0a;
+    --topbar-border: #262626;
+    --topbar-shadow: 0 1px 0 #262626;
+    --border: #303030;
+    --border-light: #242424;
+    --line-blue: #4a4a4a;
+
+    /* Sidebar */
+    --sb-bg: #0a0a0a;
+    --sb-bg-hover: rgba(255, 255, 255, .06);
+    --sb-text: #a3a3a3;
+    --sb-text-hover: #f2f2f2;
+    --sb-section: #8f8f8f;
+    --sb-border: #262626;
+
+    /* Text */
+    --text: #f2f2f2;
+    --text-sub: #d6d6d6;
+    --text-muted: #a8a8a8;
+    --text-light: #8c8c8c;
+    --gray-fill: #525252;
+    --gray-text: #d6d6d6;
+    --gray-tint: #2b2b2b;
+
+    /* Meaning colours: text, background, border, solid */
+    --green: #34d399;   --green-bg: #0c2118;   --green-border: #1d5240;   --green-fill: #047857;
+    --green-dark: #6ee7b7;                                                --green-dark-fill: #065f46;
+    --green-text: #a7f3d0;   --green-tint: #0f2e22;
+    --amber: #fbbf24;   --amber-bg: #251b07;   --amber-border: #5a4311;   --amber-fill: #b45309;
+    --amber-dark: #fcd34d;   --amber-text: #fcd98a;   --amber-tint: #33260a;
+    --red: #f87171;     --red-bg: #281010;     --red-border: #632525;     --red-fill: #dc2626;
+    --red-text: #fecaca;     --red-tint: #391515;
+    --sky: #38bdf8;     --sky-bg: #0a1c26;     --sky-border: #17465e;     --sky-fill: #0369a1;
+    --sky-text: #bae6fd;     --sky-tint: #0d2836;
+    --purple: #a78bfa;  --purple-bg: #1b1529;  --purple-border: #43346b;  --purple-fill: #7c3aed;
+    --purple-text: #ddd6fe;  --purple-tint: #261d3d;
+    --teal: #2dd4bf;    --teal-bg: #0a211e;    --teal-border: #17504a;    --teal-fill: #0f766e;
+    --rose: #fb7185;    --rose-bg: #290f15;    --rose-border: #642536;    --rose-fill: #e11d48;
+    --blue-text: #bfdbfe;    --blue-tint: #182338;
+    --pink-tint: #2a1220;
+
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, .5);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, .6);
+    --shadow: 0 4px 10px rgba(0, 0, 0, .6);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, .7);
+    --shadow-lg: 0 16px 48px rgba(0, 0, 0, .8);
+    --shadow-card: none;
+  }
+}
