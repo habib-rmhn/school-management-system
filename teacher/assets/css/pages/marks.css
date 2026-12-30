@@ -1,0 +1,116 @@
+/* EMS teacher - marks page */
+/* ── Marks scheme summary card ─────────────────────────────────── */
+.scheme-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.scheme-chip {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 8px 16px; border-radius: var(--r-sm);
+  background: var(--bg-elevated); border: 1px solid var(--border-light);
+  min-width: 100px;
+}
+.scheme-chip .sc-label { font-size: 10.5px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.scheme-chip .sc-value { font-size: 15px; color: var(--text); font-weight: 800; margin-top: 2px; }
+.scheme-chip-primary { background: var(--primary-light); border-color: var(--primary-border, var(--primary)); }
+.scheme-chip-primary .sc-label { color: var(--primary); }
+.scheme-chip-primary .sc-value { color: var(--primary); }
+.scheme-chip-amber { background: var(--amber-bg); border-color: var(--amber); }
+.scheme-chip-amber .sc-label { color: var(--amber); }
+.scheme-chip-amber .sc-value { color: var(--amber); }
+
+/* Subject-role note below scheme chips */
+.scheme-note {
+  flex-basis: 100%; display: flex; align-items: flex-start; gap: 8px;
+  padding: 10px 14px; border-radius: var(--r-sm); font-size: 12.5px; line-height: 1.5;
+  margin-top: 4px;
+}
+.scheme-note i { flex-shrink: 0; margin-top: 2px; }
+.scheme-note-primary { background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary-border, var(--primary)); }
+.scheme-note-amber   { background: var(--amber-bg);      color: var(--amber-dark, var(--amber)); border: 1px solid var(--amber); }
+.scheme-exam-title { font-size: 15px; font-weight: 800; color: var(--text); flex-basis: 100%; }
+.scheme-exam-sub { font-size: 12.5px; color: var(--text-muted); flex-basis: 100%; margin-top: -12px; }
+
+/* ── Progress bar ───────────────────────────────────────────────── */
+.mk-progressbar { display: flex; align-items: center; gap: 20px; padding: 18px 20px; flex-wrap: wrap; }
+.mk-progress-info { flex: 1; min-width: 200px; }
+.mk-progress-text { font-size: 13px; color: var(--text-muted); margin-top: 8px; font-weight: 600; }
+.mk-progress-text b { color: var(--text); font-size: 15px; }
+.mk-savebar { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+
+/* ── Subjects to choose from ───────────────────────────────────── */
+.mk-picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+.mk-picks > .card { grid-column: 1 / -1; }
+.mk-pick {
+  display: block; width: 100%; padding: 16px 18px; text-align: left; cursor: pointer; font: inherit; color: var(--text);
+  background: var(--bg-card); border: 1.5px solid var(--border); border-radius: var(--r-md); box-shadow: var(--shadow-card);
+}
+.mk-pick:hover, .mk-pick:focus-visible { border-color: var(--primary); outline: none; }
+.mk-pick-name { font-size: 15.5px; font-weight: 800; }
+.mk-pick-class { font-size: 13px; color: var(--text-muted); margin: 3px 0 12px; }
+.mk-pick-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 12.5px; font-weight: 700; color: var(--amber); }
+.mk-pick-foot span:last-child { color: var(--text-muted); font-weight: 600; }
+.mk-pick.is-done .mk-pick-foot span:first-child { color: var(--green); }
+.mk-switch { display: flex; gap: 12px; }
+.mk-switch .form-control { flex: 1; min-width: 0; }
+.mk-switch .btn { flex-shrink: 0; }
+
+/* ── Marks entry table ─────────────────────────────────────────── */
+.mk-table th, .mk-table td { white-space: nowrap; }
+.mk-table th:not(:first-child), .mk-table td:not(:first-child) { text-align: center; }
+.mk-table th small { font-weight: 600; opacity: .8; }
+.mk-table tr.is-changed td:first-child { box-shadow: inset 3px 0 0 var(--amber); }
+.mk-student-cell { display: flex; align-items: center; gap: 10px; white-space: normal; min-width: 160px; }
+.mk-photo { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid var(--border-light); }
+.mk-absent { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 40px; cursor: pointer; }
+.mk-absent input { width: 20px; height: 20px; accent-color: var(--red); cursor: pointer; }
+.mk-student-name { font-size: 13.5px; font-weight: 700; color: var(--text); }
+.mk-student-meta { font-size: 11.5px; color: var(--text-muted); margin-top: 1px; }
+
+.mk-input {
+  width: 78px; height: 40px; padding: 0 10px;
+  border: 1.5px solid var(--border); border-radius: var(--r-sm);
+  font-family: inherit; font-size: 14px; font-weight: 600; color: var(--text);
+  text-align: center; outline: none; transition: border-color var(--t), box-shadow var(--t);
+  -moz-appearance: textfield;
+}
+.mk-input::-webkit-outer-spin-button,
+.mk-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.mk-input:focus { border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(22,163,74,.12); }
+.mk-input:disabled { background: var(--bg-elevated); opacity: .5; }
+.mk-input.mk-invalid { border-color: var(--red); background: var(--red-bg); }
+
+.mk-total-cell { font-size: 14px; font-weight: 800; color: var(--text); }
+.mk-total-cell .mk-total-scale { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+
+.mk-grade-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 38px; height: 26px; padding: 0 8px;
+  border-radius: 20px; font-size: 12px; font-weight: 800;
+  background: var(--border-light); color: var(--text-light);
+}
+.mk-grade-badge.g-pass { background: var(--green-bg); color: var(--green-dark); }
+.mk-grade-badge.g-fail { background: var(--red-bg);   color: var(--red); }
+
+/* ── Responsive: convert table to cards on narrow screens ─────────── */
+@media (max-width: 900px) {
+  .mk-table thead { display: none; }
+  .mk-table, .mk-table tbody { display: block; width: 100%; }
+  .mk-table tr { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px; border-bottom: 1px solid var(--border-light); }
+  .mk-table td { border: none; padding: 0; flex: 0 0 auto; min-width: 44px; }
+  .mk-table td.mk-mark { flex: 1 1 60px; }
+  .mk-table td:first-child { flex: 0 0 100%; }
+  .mk-table tr.is-changed td:first-child { box-shadow: none; }
+  .mk-table tr.is-changed { box-shadow: inset 3px 0 0 var(--amber); }
+  .mk-table td[data-label]::before {
+    content: attr(data-label); display: block;
+    font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;
+  }
+  .mk-input { width: 100%; height: 44px; font-size: 16px; padding: 0 4px; }
+  .mk-total-cell, .mk-grade-badge { display: inline-flex; align-items: center; min-height: 44px; }
+  .mk-total-scale { display: none; }
+}
+
+@media (max-width: 480px) {
+  .scheme-row { gap: 12px; }
+  .scheme-chip { padding: 7px 12px; min-width: 84px; }
+  .mk-progressbar { padding: 14px; }
+  .mk-savebar .btn, .mk-progressbar .btn { width: 100%; }
+}

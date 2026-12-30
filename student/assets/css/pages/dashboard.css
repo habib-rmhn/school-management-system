@@ -1,0 +1,28 @@
+/* EMS student - home page */
+
+/* ── Next exam ──────────────────────────────────────────────────── */
+.sd-exam {
+  display: flex; align-items: center; gap: 14px; margin-bottom: 18px; padding: 16px 18px; text-decoration: none;
+  background: linear-gradient(120deg, var(--primary-fill, var(--primary)), #1e40af); color: #fff; border-radius: var(--r-md); box-shadow: var(--shadow-md);
+}
+.sd-exam span { flex: 1; min-width: 0; }
+.sd-exam strong { display: block; font-size: 15.5px; line-height: 1.35; }
+.sd-exam small { display: block; margin-top: 3px; font-size: 12.5px; opacity: .9; }
+.sd-exam i:first-child { font-size: 20px; }
+
+/* ── Today's classes ────────────────────────────────────────────── */
+.sd-class { display: flex; align-items: center; gap: 16px; padding: 13px 18px; border-top: 1px solid var(--border-light); }
+.sd-class strong { display: block; color: var(--text); font-size: 14px; }
+.sd-class small { display: block; margin-top: 2px; color: var(--text-muted); font-size: 12px; }
+.sd-time { flex: 0 0 78px; font-variant-numeric: tabular-nums; }
+.sd-subject { flex: 1; min-width: 0; }
+.sd-subject strong { font-size: 14.5px; }
+.sd-class.is-now { background: var(--primary-xlight); box-shadow: inset 4px 0 0 var(--primary); }
+.sd-class.is-over strong { color: var(--text-muted); }
+
+/* ── 7 tiles: one line on a computer, no empty place on a tablet ── */
+@media (min-width: 1201px) { .action-grid { grid-template-columns: repeat(7, 1fr); } }
+@media (min-width: 901px) and (max-width: 1200px) {
+  .action-grid { display: flex; flex-wrap: wrap; }
+  .action-tile { flex: 1 1 22%; }
+}

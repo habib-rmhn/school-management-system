@@ -1,0 +1,200 @@
+/* EMS student - profile page */
+/* ── Page header ─────────────────────────────────────────────── */
+.pr-header { margin-bottom: 20px; }
+.pr-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: -.02em;
+}
+.pr-title i { color: var(--primary); font-size: 19px; }
+.pr-sub { font-size: 13.5px; color: var(--text-muted); margin-top: 5px; font-weight: 500; }
+
+/* ── Identity banner ──────────────────────────────────────────── */
+.pr-id-banner {
+  background: linear-gradient(120deg, var(--primary-fill, var(--primary)) 0%, var(--accent-fill, var(--accent)) 100%);
+  border-radius: var(--r-lg);
+  padding: 26px 28px;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: #fff;
+  flex-wrap: wrap;
+  position: relative;
+  overflow: hidden;
+}
+.pr-id-banner::before {
+  content: '';
+  position: absolute;
+  top: -50px; right: -40px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.08);
+}
+.pr-id-photo {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 3px solid rgba(255,255,255,.4);
+  flex-shrink: 0;
+  background: rgba(255,255,255,.15);
+  position: relative; z-index: 1;
+}
+.pr-id-text { flex: 1; min-width: 180px; position: relative; z-index: 1; }
+.pr-id-name { font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+.pr-id-meta { font-size: 13.5px; color: rgba(255,255,255,.88); margin-top: 4px; }
+.pr-id-badges { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.pr-id-badge {
+  background: rgba(255,255,255,.2);
+  padding: 4px 11px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.pr-change-pwd-btn {
+  position: relative; z-index: 1;
+  background: rgba(255,255,255,.15);
+  border-color: rgba(255,255,255,.35);
+  color: #fff;
+}
+.pr-change-pwd-btn:hover { background: rgba(255,255,255,.25); border-color: rgba(255,255,255,.5); color: #fff; }
+
+/* ── Info card grid ───────────────────────────────────────────── */
+.pr-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.pr-info-card { margin-bottom: 0; }
+
+.pr-field {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+.pr-field:last-child { border-bottom: none; padding-bottom: 0; }
+.pr-field:first-child { padding-top: 0; }
+.pr-field-full { flex-direction: column; align-items: flex-start; gap: 4px; }
+
+.pr-field-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.pr-field-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  text-align: right;
+}
+.pr-field-full .pr-field-value { text-align: left; font-weight: 600; line-height: 1.5; }
+.pr-field-value.is-empty { color: var(--text-light); font-weight: 500; font-style: italic; }
+
+/* ── Login info note ───────────────────────────────────────────── */
+.pr-login-note {
+  margin-top: 18px;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ── Password modal — extends .ems-modal with a form ─────────── */
+.pr-pwd-modal { max-width: 420px; text-align: left; }
+.pr-pwd-modal .ems-modal-icon { background: var(--primary-xlight); color: var(--primary); }
+.pr-pwd-modal .ems-modal-title { text-align: center; }
+.pr-pwd-modal .ems-modal-text { text-align: center; }
+
+.pr-pwd-form { padding: 4px 24px 24px; }
+
+.pr-pwd-alert {
+  padding: 11px 14px;
+  border-radius: var(--r-sm);
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.pr-pwd-alert.is-error   { background: var(--red-bg);   color: var(--red-text, #7f1d1d); border: 1px solid var(--red-border); }
+.pr-pwd-alert.is-success { background: var(--green-bg); color: var(--green-text, #064e3b); border: 1px solid var(--green-border); }
+
+.pr-pwd-group { margin-bottom: 16px; }
+.pr-pwd-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-sub);
+  margin-bottom: 6px;
+}
+.pr-pwd-input-wrap { position: relative; }
+.pr-pwd-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 44px 0 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-sm);
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  outline: none;
+  transition: border-color var(--t), box-shadow var(--t);
+}
+.pr-pwd-input:focus { border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(37,99,235,.1); }
+.pr-pwd-input.is-invalid { border-color: var(--red); }
+
+.pr-pwd-toggle {
+  position: absolute;
+  right: 4px; top: 4px;
+  width: 36px; height: 36px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: background var(--t);
+}
+.pr-pwd-toggle:hover { background: var(--bg); color: var(--primary); }
+
+.pr-pwd-hint {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pr-pwd-form .ems-modal-actions { padding: 6px 0 0; }
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .pr-info-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .pr-id-banner { flex-direction: column; align-items: center; text-align: center; }
+  .pr-id-text { text-align: center; min-width: 0; width: 100%; }
+  .pr-id-badges { justify-content: center; }
+  .pr-change-pwd-btn { width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .pr-title { font-size: 18px; }
+  .pr-id-banner { padding: 20px; }
+  .pr-id-photo { width: 68px; height: 68px; }
+  .pr-id-name { font-size: 17px; }
+  .pr-field { flex-direction: column; align-items: flex-start; gap: 3px; }
+  .pr-field-value { text-align: left; }
+  .pr-pwd-form { padding: 4px 18px 20px; }
+}

@@ -1,0 +1,96 @@
+/* EMS teacher - attendance page */
+/* ── Toolbar: class + date selectors ───────────────────────────── */
+.att-toolbar { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; }
+.att-tb-field { flex: 1; min-width: 200px; margin-bottom: 0; }
+.att-tb-date  { flex: 0 0 200px; }
+
+/* ── Bulk actions bar ───────────────────────────────────────────── */
+.att-bulkbar-card { margin-bottom: 16px; }
+.att-bulkbar {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 16px 20px;
+}
+.att-bulk-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.att-counts { display: flex; gap: 10px; flex-wrap: wrap; margin-left: auto; }
+
+.att-count-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 20px;
+  font-size: 12.5px; font-weight: 700; white-space: nowrap;
+}
+.att-count-pill i { font-size: 10px; }
+.acp-present { background: var(--green-bg); color: var(--green-dark); }
+.acp-absent  { background: var(--red-bg);   color: var(--red); }
+.acp-late    { background: var(--amber-bg); color: var(--amber); }
+.acp-none    { background: var(--border-light); color: var(--text-muted); }
+
+/* ── Student roster rows ────────────────────────────────────────── */
+.att-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 20px; border-bottom: 1px solid var(--border-light);
+  transition: background var(--t);
+}
+.att-row:last-child { border-bottom: none; }
+.att-row:hover { background: var(--primary-xlight); }
+.att-row.is-missing { background: var(--amber-bg); box-shadow: inset 4px 0 0 var(--amber); }
+
+.att-avatar-photo {
+  width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; font-weight: 700; color: #fff;
+  object-fit: cover; border: 2px solid var(--border-light);
+}
+.att-info { flex: 1; min-width: 0; }
+.att-name { font-size: 14px; font-weight: 700; color: var(--text); }
+.att-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+/* ── 3-way segmented status control ────────────────────────────── */
+.att-seg { display: flex; gap: 6px; flex-shrink: 0; }
+.att-seg-btn {
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  height: 38px; min-width: 44px; padding: 0 12px;
+  border-radius: var(--r-sm); border: 1.5px solid var(--border);
+  background: var(--surface, #fff); color: var(--text-muted);
+  font-size: 12.5px; font-weight: 700; cursor: pointer;
+  transition: all var(--t); white-space: nowrap; font-family: inherit;
+}
+.att-seg-btn i { font-size: 12px; }
+.att-seg-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.att-seg-btn:hover { border-color: var(--text-light); }
+
+.att-seg-btn.active.st-present { background: var(--green-fill, var(--green)); border-color: var(--green-fill, var(--green)); color: #fff; }
+.att-seg-btn.active.st-absent  { background: var(--red-fill, var(--red));   border-color: var(--red-fill, var(--red));   color: #fff; }
+.att-seg-btn.active.st-late    { background: var(--amber-fill, var(--amber)); border-color: var(--amber-fill, var(--amber)); color: #fff; }
+
+/* ── Bottom save bar (inside card footer) ──────────────────────── */
+.att-savebar { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+
+/* ── Responsive ─────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .att-toolbar { gap: 12px; }
+  .att-tb-field, .att-tb-date { flex: 1 1 100%; min-width: 0; }
+
+  .att-bulkbar { flex-direction: column; align-items: stretch; }
+  .att-bulk-actions { justify-content: stretch; }
+  .att-bulk-actions .btn { flex: 1; }
+  .att-counts { margin-left: 0; justify-content: center; }
+  .att-bulkbar > .btn { width: 100%; }
+
+  .att-row { padding: 12px 14px; gap: 10px; }
+  .att-row { flex-wrap: wrap; }
+  .att-seg { width: 100%; }
+  .att-seg-btn { flex: 1; }
+  .att-avatar-photo { width: 40px; height: 40px; }
+  .att-name { font-size: 13px; }
+  .att-meta { font-size: 11px; }
+
+  .att-seg-btn { min-width: 0; padding: 0 6px; height: 42px; font-size: 13px; }
+
+  .att-savebar { flex-direction: column; align-items: stretch; }
+  .att-savebar .att-counts { justify-content: center; margin-left: 0; }
+  .att-savebar .btn { width: 100%; }
+}
+
+@media (max-width: 400px) {
+  .att-count-pill { font-size: 11px; padding: 5px 9px; }
+}

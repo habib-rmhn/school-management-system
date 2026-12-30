@@ -1,0 +1,18 @@
+/* EMS student - exam room page */
+.er-list { list-style: none; }
+.er-row { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 14px; padding: 13px 20px; border-bottom: 1px solid var(--border-light); }
+.er-row:last-child { border-bottom: 0; }
+.er-row.is-next { background: var(--primary-xlight); }
+.er-row.is-done { opacity: .55; }
+.er-date { text-align: center; color: var(--text-muted); font-size: 13px; font-weight: 600; line-height: 1.2; }
+.er-date b { display: block; font-size: 22px; color: var(--text); }
+.er-what { min-width: 0; }
+.er-subject { font-size: 15px; font-weight: 700; }
+.er-room { text-align: right; max-width: 190px; }
+.er-room b { display: block; font-size: 17px; color: var(--primary); }
+.er-room span { font-size: 13px; color: var(--text-muted); }
+
+@media (max-width: 480px) {
+  .er-row { grid-template-columns: 44px 1fr auto; gap: 10px; padding: 12px 14px; }
+  .er-room { max-width: 110px; }
+}

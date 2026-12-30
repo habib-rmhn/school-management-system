@@ -1,0 +1,200 @@
+/* EMS student - routine page */
+/* ── Page header ─────────────────────────────────────────────── */
+.rt-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.rt-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: -.02em;
+}
+.rt-title i { color: var(--primary); font-size: 19px; }
+.rt-sub {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  margin-top: 5px;
+  font-weight: 500;
+}
+.rt-session-wrap { display: flex; flex-direction: column; gap: 5px; min-width: 220px; }
+.rt-session-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+/* ── Today banner ────────────────────────────────────────────── */
+.rt-today-banner {
+  background: linear-gradient(120deg, var(--primary-fill, var(--primary)) 0%, var(--accent-fill, var(--accent)) 100%);
+  color: #fff;
+  border-radius: var(--r-md);
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.rt-today-banner .rtb-icon {
+  width: 40px; height: 40px;
+  background: rgba(255,255,255,.18);
+  border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.rt-today-banner .rtb-text { font-weight: 500; font-size: 13.5px; }
+.rt-today-banner .rtb-text strong { font-weight: 800; }
+
+/* ── Day tabs (mobile-first, also visible on desktop above cards) ── */
+.rt-day-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px 2px 14px;
+  scrollbar-width: none;
+}
+.rt-day-tabs::-webkit-scrollbar { display: none; }
+
+.rt-day-tab {
+  font-family: inherit;
+  flex-shrink: 0;
+  min-width: 64px;
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--t);
+  user-select: none;
+}
+.rt-day-tab .dt-name { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+.rt-day-tab .dt-count { font-size: 10.5px; color: var(--text-light); margin-top: 2px; font-weight: 600; }
+.rt-day-tab.is-today { border-color: var(--primary); }
+.rt-day-tab.is-today .dt-name { color: var(--primary); }
+.rt-day-tab.active { background: var(--primary-fill, var(--primary)); border-color: var(--primary-fill, var(--primary)); }
+.rt-day-tab.active .dt-name,
+.rt-day-tab.active .dt-count { color: #fff; }
+.rt-day-tab.is-off { opacity: .55; }
+
+/* ── Day cards (mobile period list) ──────────────────────────── */
+.rt-day-cards { display: none; margin-bottom: 22px; }
+
+.rt-period-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 16px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+}
+.rt-period-card.is-now { border-color: var(--primary); background: var(--primary-xlight); }
+.rt-period-card.is-now::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--primary-fill, var(--primary));
+}
+
+.rtp-period {
+  width: 46px; height: 46px;
+  border-radius: var(--r-sm);
+  background: var(--primary-xlight);
+  color: var(--primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: 800;
+}
+.rtp-period .pn { font-size: 16px; line-height: 1; }
+.rtp-period .pl { font-size: 8.5px; text-transform: uppercase; letter-spacing: .04em; margin-top: 1px; }
+
+.rtp-body { flex: 1; min-width: 0; }
+.rtp-subject { font-size: 15px; font-weight: 800; color: var(--text); }
+.rtp-subject.is-free { color: var(--text-light); font-weight: 600; font-style: italic; }
+.rtp-teacher { font-size: 12.5px; color: var(--text-muted); margin-top: 3px; display: flex; align-items: center; gap: 5px; }
+.rtp-teacher i { font-size: 10.5px; }
+.rtp-time { font-size: 12px; font-weight: 700; color: var(--text-sub); white-space: nowrap; text-align: right; flex-shrink: 0; }
+.rtp-time .now-pill {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 9.5px;
+  background: var(--green-bg);
+  color: var(--green);
+  padding: 2px 7px;
+  border-radius: 20px;
+  font-weight: 700;
+}
+
+.rt-empty-day {
+  text-align: center;
+  padding: 36px 16px;
+  color: var(--text-muted);
+}
+.rt-empty-day i { font-size: 32px; color: var(--text-light); display: block; margin-bottom: 10px; }
+.rt-empty-day p { font-size: 13.5px; }
+
+/* ── Desktop weekly grid ─────────────────────────────────────── */
+.rt-grid-card { display: none; }
+
+.rt-grid-table th,
+.rt-grid-table td { text-align: center; }
+.rt-grid-table th:first-child,
+.rt-grid-table td:first-child { text-align: left; white-space: nowrap; }
+
+.rt-grid-table .rt-today-col { background: var(--primary-xlight) !important; }
+thead .rt-today-col { background: var(--primary-light) !important; color: var(--primary) !important; }
+
+.rtg-cell {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border-radius: 8px;
+  min-width: 92px;
+}
+.rtg-cell .rtg-subject { font-size: 12.5px; font-weight: 700; color: var(--text-sub); }
+.rtg-cell .rtg-teacher { font-size: 10.5px; color: var(--text-muted); }
+.rtg-cell.rtg-empty .rtg-subject { color: var(--text-light); font-weight: 500; font-style: italic; }
+.rtg-period-cell { font-weight: 700; color: var(--text); }
+.rtg-period-time { font-size: 10.5px; color: var(--text-muted); font-weight: 500; display: block; margin-top: 1px; }
+
+/* ── Responsive switch: cards on mobile, grid on desktop ─────── */
+@media (max-width: 900px) {
+  .rt-day-cards { display: block; }
+  .rt-grid-card { display: none !important; }
+}
+@media (min-width: 901px) {
+  .rt-day-tabs   { display: none; }
+  .rt-day-cards  { display: none !important; }
+  .rt-grid-card  { display: block; }
+}
+
+@media (max-width: 480px) {
+  .rt-header { flex-direction: column; align-items: stretch; }
+  .rt-session-wrap { min-width: 0; width: 100%; }
+  .rt-title { font-size: 18px; }
+  .rt-today-banner { padding: 14px 16px; }
+}

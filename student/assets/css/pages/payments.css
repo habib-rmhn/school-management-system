@@ -1,0 +1,257 @@
+/* EMS student - payments page */
+/* ── Page header ─────────────────────────────────────────────── */
+.py-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.py-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: -.02em;
+}
+.py-title i { color: var(--primary); font-size: 19px; }
+.py-sub {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  margin-top: 5px;
+  font-weight: 500;
+}
+.py-session-wrap { display: flex; flex-direction: column; gap: 5px; min-width: 220px; }
+.py-session-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+/* ── Summary banner ───────────────────────────────────────────── */
+.py-summary-banner {
+  border-radius: var(--r-lg);
+  padding: 22px 26px;
+  margin-bottom: 16px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  position: relative;
+  overflow: hidden;
+}
+.py-summary-banner::before {
+  content: '';
+  position: absolute;
+  top: -45px; right: -35px;
+  width: 170px; height: 170px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.08);
+}
+.py-summary-banner.is-clear { background: linear-gradient(120deg, var(--green-fill, var(--green)) 0%, #10b981 100%); }
+.py-summary-banner.is-due   { background: linear-gradient(120deg, #dc2626 0%, #ef4444 100%); }
+
+.psb-icon {
+  width: 56px; height: 56px;
+  background: rgba(255,255,255,.18);
+  border-radius: var(--r);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+  position: relative; z-index: 1;
+}
+.psb-text { position: relative; z-index: 1; flex: 1; min-width: 200px; }
+.psb-title { font-size: 16px; font-weight: 800; }
+.psb-sub { font-size: 13px; opacity: .9; margin-top: 4px; }
+
+.psb-figures {
+  display: flex;
+  gap: 22px;
+  position: relative; z-index: 1;
+  flex-wrap: wrap;
+}
+.psb-fig { text-align: center; }
+.psb-fig-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; opacity: .85; font-weight: 700; }
+.psb-fig-value { font-size: 19px; font-weight: 800; margin-top: 3px; }
+
+/* ── Tabs ─────────────────────────────────────────────────────── */
+.py-tabs {
+  display: flex;
+  gap: 6px;
+  background: var(--bg-elevated);
+  border-radius: var(--r);
+  padding: 5px;
+  margin-bottom: 18px;
+  width: fit-content;
+}
+.py-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: none;
+  background: transparent;
+  border-radius: var(--r-sm);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--t);
+  min-height: var(--tap-min);
+}
+.py-tab i { font-size: 13px; }
+.py-tab.active { background: var(--bg-card); color: var(--primary); box-shadow: var(--shadow-xs); }
+.py-tab:hover:not(.active) { color: var(--text); }
+
+/* ── Due cards ────────────────────────────────────────────────── */
+.py-due-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-left: 5px solid var(--border);
+  border-radius: var(--r-md);
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.py-due-card.status-paid    { border-left-color: var(--green); }
+.py-due-card.status-partial { border-left-color: var(--amber); }
+.py-due-card.status-unpaid  { border-left-color: var(--red); }
+
+.pdc-header {
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  cursor: pointer;
+  flex-wrap: wrap;
+}
+.pdc-left { min-width: 0; flex: 1; }
+.pdc-fee-type { font-size: 15px; font-weight: 800; color: var(--text); }
+.pdc-due-date { font-size: 12px; color: var(--text-muted); margin-top: 3px; display: flex; align-items: center; gap: 5px; }
+
+.pdc-right { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.pdc-amount-block { text-align: right; }
+.pdc-balance-label { font-size: 10.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 700; }
+.pdc-balance-value { font-size: 18px; font-weight: 800; margin-top: 2px; }
+.pdc-balance-value.is-zero { color: var(--green); }
+.pdc-balance-value.is-due  { color: var(--red); }
+
+.pdc-chevron { color: var(--text-light); font-size: 14px; transition: transform var(--t-slow); flex-shrink: 0; }
+.py-due-card.is-open .pdc-chevron { transform: rotate(180deg); }
+
+.pdc-body {
+  display: none;
+  padding: 0 18px 18px;
+  border-top: 1px solid var(--border-light);
+}
+.py-due-card.is-open .pdc-body { display: block; padding-top: 16px; }
+
+.pdc-breakdown {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.pdc-mini-stat { background: var(--bg-elevated); border-radius: var(--r-sm); padding: 10px; text-align: center; }
+.pdc-mini-stat .ms-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 700; }
+.pdc-mini-stat .ms-value { font-size: 15px; font-weight: 800; color: var(--text); margin-top: 3px; }
+
+.pdc-history-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  margin-bottom: 8px;
+}
+
+.pdc-payment-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+.pdc-payment-row:last-child { border-bottom: none; }
+.ppr-icon {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--green-bg);
+  color: var(--green);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+.ppr-text { flex: 1; min-width: 0; }
+.ppr-amount { font-size: 13.5px; font-weight: 700; color: var(--text); }
+.ppr-date { font-size: 11.5px; color: var(--text-muted); margin-top: 1px; }
+.ppr-note { font-size: 11.5px; color: var(--text-muted); margin-top: 1px; font-style: italic; }
+
+.pdc-no-payments { font-size: 12.5px; color: var(--text-muted); font-style: italic; padding: 8px 0; }
+
+/* ── Status pill (on header) ──────────────────────────────────── */
+.pdc-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pdc-status-pill.status-paid    { background: var(--green-bg); color: var(--green); }
+.pdc-status-pill.status-partial { background: var(--amber-bg); color: var(--amber); }
+.pdc-status-pill.status-unpaid  { background: var(--red-bg);   color: var(--red); }
+
+/* ── Payment history table (desktop) / cards (mobile) ─────────── */
+.py-history-table-wrap { display: block; }
+.py-history-cards { display: none; }
+
+.phc-card {
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 14px 16px;
+  margin: 0 16px 10px;
+}
+.phc-card:last-child { margin-bottom: 16px; }
+.phc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.phc-amount { font-size: 16px; font-weight: 800; color: var(--green); }
+.phc-date { font-size: 11.5px; color: var(--text-muted); }
+.phc-fee-type { font-size: 12.5px; font-weight: 700; color: var(--text-sub); margin-top: 6px; }
+.phc-note { font-size: 11.5px; color: var(--text-muted); margin-top: 4px; font-style: italic; }
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .py-summary-banner { flex-direction: column; align-items: flex-start; }
+  .psb-figures { width: 100%; justify-content: space-between; gap: 12px; }
+  .pdc-breakdown { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+}
+
+@media (max-width: 600px) {
+  .py-history-table-wrap { display: none; }
+  .py-history-cards { display: block; padding-top: 14px; }
+  .pdc-right { width: 100%; justify-content: space-between; }
+}
+
+@media (max-width: 480px) {
+  .py-header { flex-direction: column; align-items: stretch; }
+  .py-session-wrap { min-width: 0; width: 100%; }
+  .py-title { font-size: 18px; }
+  .psb-icon { width: 46px; height: 46px; font-size: 19px; }
+  .psb-figures { gap: 10px; }
+  .psb-fig-value { font-size: 16px; }
+  .py-tabs { width: 100%; }
+  .py-tab { flex: 1; padding: 9px 10px; font-size: 12.5px; justify-content: center; }
+  .pdc-header { padding: 14px; }
+  .pdc-fee-type { font-size: 14px; }
+  .pdc-breakdown { grid-template-columns: 1fr 1fr; }
+}

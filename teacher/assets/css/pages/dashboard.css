@@ -1,0 +1,57 @@
+/* EMS teacher - dashboard page */
+/* ── Skeleton shimmer ─────────────────────────────────────────── */
+.skel-line {
+  display: inline-block;
+  height: 22px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--border-light) 25%, var(--border) 37%, var(--border-light) 63%);
+  background-size: 400% 100%;
+  animation: skelShimmer 1.4s ease infinite;
+  vertical-align: middle;
+}
+@keyframes skelShimmer {
+  0%   { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.skel-value { line-height: 1; }
+
+/* ── Today timeline empty / off-day state ────────────────────── */
+.today-empty-wrap { padding: 40px 24px; text-align: center; color: var(--text-muted); }
+.today-empty-wrap i { font-size: 40px; color: var(--text-light); display: block; margin-bottom: 12px; }
+.today-empty-wrap p { font-size: 14px; line-height: 1.6; }
+
+/* ── Pending marks list item ──────────────────────────────────── */
+.pm-item {
+  display: flex; align-items: center; gap: 13px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-light);
+}
+.pm-item:last-child { border-bottom: none; }
+.pm-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: var(--amber-bg); color: var(--amber);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.pm-body { flex: 1; min-width: 0; }
+.pm-title { font-size: 13.5px; font-weight: 700; color: var(--text); }
+.pm-meta  { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+.pm-meta strong { color: var(--amber); }
+.pm-action { flex-shrink: 0; }
+
+/* ── Stat trend colour helpers used by JS ─────────────────────── */
+.stat-foot-text.good  { color: var(--green); font-weight: 600; }
+.stat-foot-text.warn  { color: var(--amber); font-weight: 600; }
+.stat-foot-text.bad   { color: var(--red);   font-weight: 600; }
+
+/* ── Number cards open their page ───────────────────────────────── */
+a.stat-card { text-decoration: none; color: inherit; }
+a.stat-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.tl-item { align-items: center; }
+.pm-more { padding: 12px 20px; text-align: center; font-size: 13px; }
+.pm-more a { color: var(--primary); font-weight: 700; }
+@media (max-width: 640px) {
+  .tl-item { gap: 12px; padding-left: 14px; padding-right: 14px; }
+  .tl-time { width: auto; text-align: left; }
+  .tl-line { display: none; }
+}

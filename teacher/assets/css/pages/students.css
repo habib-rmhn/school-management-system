@@ -1,0 +1,135 @@
+/* EMS teacher - students page */
+.skel-line {
+  display: inline-block; height: 22px; border-radius: 6px;
+  background: linear-gradient(90deg, var(--border-light) 25%, var(--border) 37%, var(--border-light) 63%);
+  background-size: 400% 100%; animation: skelShimmer 1.4s ease infinite; vertical-align: middle;
+}
+@keyframes skelShimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+/* ── Summary strip ─────────────────────────────────────────────── */
+.st-summary {
+  display: flex; align-items: center;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--r-md); padding: 16px 8px;
+  margin-bottom: 20px; box-shadow: var(--shadow-card);
+}
+.ts-item { flex: 1; text-align: center; padding: 0 8px; min-width: 0; }
+.ts-value { font-size: 24px; font-weight: 800; color: var(--text); line-height: 1; font-variant-numeric: tabular-nums; }
+.ts-label { font-size: 11.5px; color: var(--text-muted); font-weight: 600; margin-top: 6px; text-transform: uppercase; letter-spacing: .04em; }
+.ts-divider { width: 1px; align-self: stretch; background: var(--border); }
+
+/* ── Toolbar ────────────────────────────────────────────────────── */
+.st-toolbar { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; }
+.st-tb-field { flex: 1; min-width: 220px; margin-bottom: 0; }
+.st-search-wrap { position: relative; }
+.st-search-wrap i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-light); font-size: 14px; }
+.st-search-wrap input { padding-left: 38px; }
+
+/* ── Student table row ─────────────────────────────────────────── */
+.st-student-cell { display: flex; align-items: center; gap: 12px; min-width: 190px; }
+.st-avatar-photo, .st-avatar-initials {
+  width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; color: #fff;
+  object-fit: cover; border: 2px solid var(--border-light);
+}
+.av-c0 { background: #16a34a; } .av-c1 { background: #0284c7; }
+.av-c2 { background: #d97706; } .av-c3 { background: #7c3aed; }
+.av-c4 { background: #dc2626; } .av-c5 { background: #0f766e; }
+.av-c6 { background: #db2777; } .av-c7 { background: #4f46e5; }
+.st-name { font-size: 13.5px; font-weight: 700; color: var(--text); }
+.st-id   { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+
+.st-table td { vertical-align: middle; }
+.st-table .st-muted-cell { color: var(--text-muted); font-size: 13px; }
+.st-view-btn { white-space: nowrap; }
+
+/* ── Responsive: table → cards on mobile ───────────────────────── */
+@media (max-width: 800px) {
+  .st-table thead { display: none; }
+  .st-table, .st-table tbody, .st-table tr, .st-table td { display: block; width: 100%; }
+  .st-table tr {
+    border: 1px solid var(--border-light); border-radius: var(--r-md);
+    margin-bottom: 10px; padding: 14px; background: var(--bg-card);
+    cursor: pointer; transition: background var(--t);
+  }
+  .st-table tr:hover { background: var(--primary-xlight); }
+  .st-table td { border: none; padding: 3px 0; white-space: normal; }
+  .st-table td:nth-child(2), .st-table td:nth-child(3), .st-table td:nth-child(4) { display: none; } /* roll/father/phone folded into card body via JS-injected mini-meta */
+  .st-table td:last-child { display: block; margin-top: 8px; }
+  .st-mobile-meta { font-size: 12px; color: var(--text-muted); margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .st-mobile-meta span i { margin-right: 4px; color: var(--text-light); }
+}
+@media (min-width: 801px) {
+  .st-mobile-meta { display: none; }
+  .st-table tr { cursor: default; }
+}
+
+@media (max-width: 480px) {
+  .st-summary { padding: 14px 4px; }
+  .ts-value { font-size: 20px; }
+  .ts-label { font-size: 10px; }
+  .st-toolbar { gap: 12px; }
+  .st-tb-field { min-width: 0; flex: 1 1 100%; }
+}
+
+/* ── Student detail modal ──────────────────────────────────────── */
+.st-modal-bd {
+  position: fixed; inset: 0; background: rgba(8,16,10,.6); backdrop-filter: blur(4px);
+  z-index: 11000; display: flex; align-items: center; justify-content: center; padding: 20px;
+  animation: stmIn .2s ease both;
+}
+@keyframes stmIn { from{opacity:0} to{opacity:1} }
+.st-modal-bd.st-closing { animation: stmOut .18s ease forwards; }
+@keyframes stmOut { from{opacity:1} to{opacity:0} }
+
+.st-modal {
+  background: var(--bg-card); border-radius: var(--r-xl); border: 1px solid var(--border);
+  box-shadow: 0 28px 80px rgba(8,16,10,.28);
+  width: 100%; max-width: 460px; max-height: 88vh; overflow-y: auto;
+  animation: stModIn .26s cubic-bezier(.22,.68,0,1.15) both;
+}
+@keyframes stModIn { from{opacity:0;transform:scale(.92) translateY(14px)} to{opacity:1;transform:none} }
+.st-modal-bd.st-closing .st-modal { animation: stModOut .16s ease forwards; }
+@keyframes stModOut { from{opacity:1;transform:none} to{opacity:0;transform:scale(.96) translateY(8px)} }
+
+.st-modal-header {
+  background: linear-gradient(120deg, var(--primary-fill, var(--primary)) 0%, var(--accent-fill, var(--accent)) 100%);
+  padding: 28px 24px 20px; text-align: center; position: relative;
+}
+.st-modal-close {
+  position: absolute; top: 14px; right: 14px;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(255,255,255,.18); border: none; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 14px; transition: background var(--t);
+}
+.st-modal-close:hover { background: rgba(255,255,255,.3); }
+
+.st-modal-photo, .st-modal-initials {
+  width: 84px; height: 84px; border-radius: 50%; margin: 0 auto 12px;
+  border: 3px solid rgba(255,255,255,.5); object-fit: cover;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px; font-weight: 800; color: #fff;
+}
+.st-modal-name { font-size: 18px; font-weight: 800; color: #fff; letter-spacing: -.01em; }
+.st-modal-id   { font-size: 13px; color: rgba(255,255,255,.85); margin-top: 4px; font-weight: 600; }
+
+.st-modal-body { padding: 20px 24px 24px; }
+.st-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.st-info-item { min-width: 0; }
+.st-info-item.full { grid-column: 1 / -1; }
+.st-info-label { font-size: 10.5px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+.st-info-value { font-size: 14px; color: var(--text); font-weight: 600; word-break: break-word; }
+.st-info-value.muted-val { color: var(--text-light); font-weight: 500; font-style: italic; }
+
+.st-modal-divider { height: 1px; background: var(--border); margin: 18px 0; }
+.st-modal-section-title { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 12px; }
+
+@media (max-width: 480px) {
+  .st-modal { max-width: 100%; margin: 0 4px; }
+  .st-info-grid { grid-template-columns: 1fr; gap: 12px; }
+}
+
+.st-call { color: inherit; text-decoration: none; font-weight: 600; white-space: nowrap; }
+.st-call:hover { color: var(--primary); }
+.st-call i { font-size: 11px; color: var(--primary); }
