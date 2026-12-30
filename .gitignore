@@ -1,0 +1,82 @@
+# Git exclusions only. Manually inspect GitHub Web upload selections.
+# Keep application source, documentation, assets, and extensions/composer.json.
+
+# Database exports, compressed exports, database files, and backups
+*.[sS][qQ][lL]
+*.[sS][qQ][lL].*
+*.dump
+*.dump.*
+*.dmp
+*.db
+*.db.*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.bak
+*.backup
+*.old
+*.orig
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+*.bz2
+*.xz
+backup/
+backups/
+database-backups/
+
+# Private environment, credentials, and key material
+.env
+.env.*
+auth.json
+credentials.json
+secrets.json
+*.pem
+*.key
+*.p12
+*.pfx
+.ssh/
+
+# Third-party libraries installed separately; do not ignore the manifest
+vendor/
+/extensions/[tT][cC][pP][dD][fF]/
+/extensions/[pP][hH][pP][mM][aA][iI][lL][eE][rR]/
+/extensions/device-detector/
+/extensions/matomo/
+
+# Runtime upload content; keep empty folder markers
+/uploads/**
+!/uploads/**/
+!/uploads/**/.gitkeep
+
+# Runtime logs and temporary/editor files
+*.log
+error_log
+logs/
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+/.tmp.driveupload/
+/tmp/
+/temp/
+
+# Local IDE, agent, and operating-system metadata
+.idea/
+.vscode/
+.vs/
+.codex/
+.agents/
+*.code-workspace
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Private server settings
+includes/config.local.php

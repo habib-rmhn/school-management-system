@@ -1,0 +1,36 @@
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_headers.c>
+    Header set X-Robots-Tag "noindex, nofollow"
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "same-origin"
+</IfModule>
+
+# --- Never serve internal files (SQL dumps, notes, backups, dotfiles) ---
+<FilesMatch "(?i)(^\.|\.(sql|md|log|bak|old|ini|zip|gz|lock)$|^composer\.)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</FilesMatch>
+
+ErrorDocument 403 /error.php
+ErrorDocument 404 /error.php
+
+RewriteEngine On
+
+# --- Portal home: /admin, /teacher, /student open their dashboard ---
+RewriteCond %{REQUEST_URI} ^(.*/(admin|teacher|student))/?$
+RewriteRule ^ %1/dashboard [R=302,L]
+
+# --- Old links: /admin/students.php → /admin/students ---
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{THE_REQUEST} \s(/(?:[^\s?]*/)?(?:admin|teacher|student)/(?:ajax/|pdf/)?[a-z-]+|/[^\s?]*(?:logout|maintenance))\.php[\s?]
+RewriteRule ^ %1 [R=301,L]
+
+# --- Clean URLs: /admin/students runs admin/students.php ---
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.+)$ $1.php [L]
